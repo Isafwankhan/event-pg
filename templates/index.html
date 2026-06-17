@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}All Events{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Events</h1>
+    <p>{{ events|length }} event{{ 's' if events|length != 1 else '' }} scheduled</p>
+  </div>
+  <a href="/add" class="btn btn-primary">+ Add Event</a>
+</div>
+
+{% if events %}
+  <div class="events-grid">
+    {% for event in events %}
+    <div class="event-card">
+      <a href="/event/{{ event.id }}" style="text-decoration:none; color:inherit; flex:1; min-width:0;">
+        <div class="event-card-meta">
+          <span class="event-name">{{ event.name }}</span>
+          {% if event.category %}
+            <span class="pill">{{ event.category }}</span>
+          {% endif %}
+        </div>
+        <div style="display:flex; gap:1.25rem; margin-top:4px;">
+          <span class="event-detail">📅 {{ event.date.strftime('%b %d, %Y') }}</span>
+          {% if event.location %}
+            <span class="event-detail">📍 {{ event.location }}</span>
+          {% endif %}
+        </div>
+      </a>
+      <div class="event-actions">
+        <a href="/event/{{ event.id }}" class="btn btn-ghost" style="font-size:13px;">View</a>
+        <form method="POST" action="/delete/{{ event.id }}" onsubmit="return confirm('Delete this event?')">
+          <button type="submit" class="btn btn-danger" style="font-size:13px;">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="empty">
+    <div class="empty-icon">📭</div>
+    <h2>No events yet</h2>
+    <p>Get started by adding your first event.</p>
+    <a href="/add" class="btn btn-primary">Add your first event</a>
+  </div>
+{% endif %}
+
+{% endblock %}

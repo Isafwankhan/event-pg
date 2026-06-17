@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Add Event{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Add Event</h1>
+    <p>Fill in the details below to schedule a new event.</p>
+  </div>
+</div>
+
+<div class="form-card">
+  {% if error %}
+    <div class="flash error" style="margin-bottom:1.25rem;">{{ error }}</div>
+  {% endif %}
+  <form method="POST" action="/add">
+
+    <div class="form-group">
+      <label class="required" for="name">Event name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Python Workshop" required />
+    </div>
+
+    <div class="form-group">
+      <label class="required" for="date">Date</label>
+      <input type="date" id="date" name="date" required />
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input type="text" id="location" name="location" placeholder="e.g. Lahore, Room 204" />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">— Select a category —</option>
+        <option value="Tech">Tech</option>
+        <option value="Workshop">Workshop</option>
+        <option value="Conference">Conference</option>
+        <option value="Social">Social</option>
+        <option value="Sports">Sports</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" placeholder="What's this event about?"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save event</button>
+      <a href="/" class="btn btn-ghost">Cancel</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

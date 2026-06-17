@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Event Details</h1>
+  </div>
+  <a href="/" class="btn btn-ghost">← Back</a>
+</div>
+
+<div class="detail-card">
+  <div class="detail-header">
+    {% if event.category %}
+      <span class="pill">{{ event.category }}</span>
+    {% endif %}
+    <h2>{{ event.name }}</h2>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-field">
+      <label>Date</label>
+      <p>{{ event.date.strftime('%B %d, %Y') }}</p>
+    </div>
+
+    <div class="detail-field">
+      <label>Location</label>
+      <p>{{ event.location or '—' }}</p>
+    </div>
+
+    {% if event.description %}
+    <div class="detail-field detail-desc">
+      <label>Description</label>
+      <p>{{ event.description }}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="detail-footer">
+    <form method="POST" action="/delete/{{ event.id }}" onsubmit="return confirm('Delete this event?')">
+      <button type="submit" class="btn btn-danger">Delete event</button>
+    </form>
+    <a href="/" class="btn btn-ghost">Back to all events</a>
+  </div>
+</div>
+{% endblock %}
